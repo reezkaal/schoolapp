@@ -42,8 +42,6 @@ example
 /ios
 /android
 
-@"
-
 # editor & tools pribadi
 .claude/
 .vscode/
@@ -56,4 +54,3 @@ start-figcraft.*
 # aturan agen (lokal)
 AGENTS.md
 ATURAN-*.md
-"@ | Add-Content .gitignore
