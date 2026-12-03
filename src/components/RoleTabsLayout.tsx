@@ -1,4 +1,4 @@
-import { router, Tabs } from 'expo-router';
+import { router, Tabs, type Href } from 'expo-router';
 import React, { useCallback } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -30,10 +30,9 @@ function RoleTabBar({
     (key: BottomNavKey) => {
       const route = key === 'beranda' ? 'index' : key;
       if (route === activeRouteName) return;
-      const path =
-        key === 'beranda'
-          ? (`/${group}` as const)
-          : (`/${group}/${key}` as const);
+      const path = (
+        key === 'beranda' ? `/${group}` : `/${group}/${key}`
+      ) as Href;
       router.navigate(path);
     },
     [activeRouteName, group]

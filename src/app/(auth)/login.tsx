@@ -165,6 +165,49 @@ export default function LoginScreen() {
                 onPress={handleLogin}
                 style={styles.submitBtn}
               />
+
+              {__DEV__ ? (
+                <View style={styles.quickFillBox}>
+                  <Text style={typography.caption}>
+                    Isi cepat untuk pengujian:
+                  </Text>
+                  <View style={styles.quickFillRow}>
+                    <Button
+                      label="Wali Murid"
+                      variant="secondary"
+                      size="sm"
+                      onPress={() => {
+                        setIdentifier('wali@sekolah.id');
+                        setPassword('12345678');
+                        setFieldErrors({});
+                        setBanner(null);
+                      }}
+                    />
+                    <Button
+                      label="Guru"
+                      variant="ghost"
+                      size="sm"
+                      onPress={() => {
+                        setIdentifier('guru@sekolah.id');
+                        setPassword('12345678');
+                        setFieldErrors({});
+                        setBanner(null);
+                      }}
+                    />
+                    <Button
+                      label="Admin"
+                      variant="ghost"
+                      size="sm"
+                      onPress={() => {
+                        setIdentifier('admin@sekolah.id');
+                        setPassword('12345678');
+                        setFieldErrors({});
+                        setBanner(null);
+                      }}
+                    />
+                  </View>
+                </View>
+              ) : null}
             </View>
           </View>
 
@@ -280,6 +323,15 @@ const styles = StyleSheet.create({
   },
   submitBtn: {
     marginTop: spacing[8],
+  },
+  quickFillBox: {
+    marginTop: spacing[16],
+    gap: spacing[8],
+  },
+  quickFillRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing[8],
   },
   registerCard: {
     alignItems: 'center',

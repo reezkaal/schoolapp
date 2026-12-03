@@ -1,15 +1,8 @@
+import { MOCK_STUDENTS_DB } from '@/data/mock/students';
+
 export type UserRole = 'admin' | 'guru' | 'wali';
 
 export type AccountStatus = 'active' | 'pending' | 'rejected' | 'blocked';
-
-export interface MockStudentRecord {
-  nis: string;
-  nama: string;
-  kelas: string;
-  /** Format YYYY-MM-DD */
-  tanggalLahir: string;
-  waliAktifCount: number;
-}
 
 export interface MockAccountRecord {
   id: string;
@@ -20,34 +13,17 @@ export interface MockAccountRecord {
   role: UserRole;
   status: AccountStatus;
   linkedNis?: string;
+  assignedClass?: 'Kelompok Bermain' | 'Kelompok A' | 'Kelompok B';
   failedAttempts: number;
   lockedUntil?: number;
   mustChangePassword?: boolean;
 }
 
-export const MOCK_STUDENTS: MockStudentRecord[] = [
-  {
-    nis: '20260104',
-    nama: 'Aisyah Putri Rahma',
-    kelas: 'Kelompok B',
-    tanggalLahir: '2021-05-14',
-    waliAktifCount: 1,
-  },
-  {
-    nis: '20260089',
-    nama: 'Muhammad Rizky',
-    kelas: 'Kelompok A',
-    tanggalLahir: '2022-02-10',
-    waliAktifCount: 0,
-  },
-  {
-    nis: '20260112',
-    nama: 'Siti Zahra',
-    kelas: 'Kelompok B',
-    tanggalLahir: '2021-08-23',
-    waliAktifCount: 2,
-  },
-];
+/**
+ * Sumber data murid tetap satu dengan modul Data Murid (`MOCK_STUDENTS_DB`),
+ * sehingga murid yang baru ditambah Admin langsung bisa dipakai mendaftar oleh Wali.
+ */
+export const MOCK_STUDENTS = MOCK_STUDENTS_DB;
 
 export const MOCK_ACCOUNTS: MockAccountRecord[] = [
   {
@@ -55,7 +31,7 @@ export const MOCK_ACCOUNTS: MockAccountRecord[] = [
     nama: 'Ibu Kepala Sekolah',
     identifier: 'admin@sekolah.id',
     phone: '081100000001',
-    password: 'admin1234',
+    password: '12345678',
     role: 'admin',
     status: 'active',
     failedAttempts: 0,
@@ -65,17 +41,18 @@ export const MOCK_ACCOUNTS: MockAccountRecord[] = [
     nama: 'Ibu Siti Aminah',
     identifier: 'guru@sekolah.id',
     phone: '081200000002',
-    password: 'guru12345',
+    password: '12345678',
     role: 'guru',
     status: 'active',
+    assignedClass: 'Kelompok B',
     failedAttempts: 0,
   },
   {
     id: 'usr-wali-1',
     nama: 'Ibu Ratna Sari',
-    identifier: 'ratna.sari@email.com',
+    identifier: 'wali@sekolah.id',
     phone: '081234567890',
-    password: 'wali12345',
+    password: '12345678',
     role: 'wali',
     status: 'active',
     linkedNis: '20260104',

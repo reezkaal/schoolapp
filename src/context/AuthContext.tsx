@@ -1,3 +1,4 @@
+import { type Href } from 'expo-router';
 import React, {
   createContext,
   useCallback,
@@ -23,16 +24,14 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-export function getHomeRouteForRole(
-  role: UserRole
-): '/(admin)' | '/(guru)' | '/(wali)' {
+export function getHomeRouteForRole(role: UserRole): Href {
   switch (role) {
     case 'admin':
-      return '/(admin)';
+      return '/(admin)' as Href;
     case 'guru':
-      return '/(guru)';
+      return '/(guru)' as Href;
     case 'wali':
-      return '/(wali)';
+      return '/(wali)' as Href;
   }
 }
 

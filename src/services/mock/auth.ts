@@ -15,6 +15,7 @@ export interface AuthUser {
   role: UserRole;
   status: AccountStatus;
   linkedNis?: string;
+  assignedClass?: 'Kelompok Bermain' | 'Kelompok A' | 'Kelompok B';
   mustChangePassword?: boolean;
 }
 
@@ -98,6 +99,7 @@ function toAuthUser(acc: MockAccountRecord): AuthUser {
     role: acc.role,
     status: acc.status,
     linkedNis: acc.linkedNis,
+    assignedClass: acc.assignedClass,
     mustChangePassword: acc.mustChangePassword,
   };
 }
