@@ -41,3 +41,16 @@ example
 # generated native folders
 /ios
 /android
+
+# editor & tools pribadi
+.claude/
+.vscode/
+.agents/
+
+# file lokal
+start-figcraft.*
+*.figcraft
+
+# aturan agen (lokal)
+AGENTS.md
+ATURAN-*.md
